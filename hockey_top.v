@@ -6,6 +6,7 @@ module Hockey_Top (
     input wire PS2_CLK,
     input wire PS2_DAT,
     input wire [3:0] KEY,
+	 input wire [9:0] SW,
 
     output wire VGA_CLK,
     output wire VGA_HS,
@@ -153,6 +154,8 @@ module Hockey_Top (
 
     wire [9:0] puck_x;
     wire [9:0] puck_y;
+	 wire mega_puck;
+	 assign mega_puck = &SW[9:0];
 
     wire [3:0] score_red;
     wire [3:0] score_blue;
@@ -254,6 +257,7 @@ module Hockey_Top (
 
         .puck_x(puck_x),
         .puck_y(puck_y),
+		  .mega_puck(mega_puck),
 
         .score_red(score_red),
         .score_blue(score_blue),

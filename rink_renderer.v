@@ -11,6 +11,7 @@ module rink_renderer (
 
     input wire [9:0] puck_x,
     input wire [9:0] puck_y,
+	 input wire mega_puck,
 
     input wire [3:0] score_red,
     input wire [3:0] score_blue,
@@ -50,6 +51,9 @@ module rink_renderer (
 
     wire signed [11:0] dyp =
         $signed({2'b00, sy}) - $signed({2'b00, puck_y});
+	 
+	 wire signed [11:0] puck_size;
+        assign puck_size = mega_puck ? 12'sd80 : 12'sd7;
 
     // CENTER CIRCLE
     wire signed [11:0] dcx =
@@ -668,12 +672,14 @@ module rink_renderer (
             end
 
             // PUCK
-            if (dxp >= -7 && dxp <= 7 &&
-                dyp >= -7 && dyp <= 7) begin
-                red   = 8'h00;
-                green = 8'h00;
-                blue  = 8'h00;
-            end
+            if (dxp >= -puck_size && dxp <= puck_size &&
+				dyp >= -puck_size && dyp <= puck_size) begin
+					red   = 8'h00;
+					green = 8'h00;
+					blue  = 8'h00;
+				end
+				
+				
 
             // ---------------------------------
             // SCOREBOARD
